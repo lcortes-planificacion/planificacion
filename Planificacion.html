@@ -1,6 +1,84 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script>function psmHrV(a){var v=parseFloat(String(a&&a.hr!=null?a.hr:"").replace(",","."));return isFinite(v)&&v>0?v:0;}function psmHrOk(a){return psmHrV(a)>0;}function psmTA(r){return r&&r.tmp==="tk"?r.a+"|tk":(r?r.a:"");}try{localStorage.removeItem("psm_tema");}catch(e){}function psmTArr(r){var a=r&&r.a;var L=(typeof PSM!=="undefined"&&PSM&&PSM.temp&&PSM.temp[a])||[];if(r&&r.tmp==="tk"&&typeof psmTK==="function")return psmTK(a).concat(L);return L;}</script>
+<head><script>var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
+</script><script>// ══════════════════════════════════════════════════════════════
+// v72: copia local comprimida (el navegador tiene un límite de ~5 MB y los datos ya pesan más)
+//  · los datos grandes (psm_v1, pie_en_v10, pie_de_v10, etc.) se guardan comprimidos en el equipo
+//  · el resto de la app sigue leyendo y escribiendo igual (getItem / setItem devuelven lo mismo de siempre)
+//  · si un equipo igual se queda sin espacio, avisa y NO deja "Guardar nube" (para no subir datos viejos)
+// ══════════════════════════════════════════════════════════════
+(function(){
+  var LS;try{LS=window.localStorage;}catch(e){return;}
+  if(!LS||typeof LZString==='undefined'||typeof Storage==='undefined')return;
+  var MK='LZ1:',MIN=40000,P=Storage.prototype,oSet=P.setItem,oGet=P.getItem,oRem=P.removeItem,oClr=P.clear;
+  var C={},PEND={},timer=null;
+  window.PSM_LS_FALLO=false;window.PSM_LS_INFO={comp:0,err:''};
+  function esLS(t){return t===LS;}
+  function aviso(){try{
+    if(document.getElementById('p72Av'))return;
+    var d=document.createElement('div');d.id='p72Av';
+    d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483000;background:#B91C1C;color:#fff;font:700 14px/1.35 system-ui,Segoe UI,Arial,sans-serif;padding:10px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)';
+    d.innerHTML='⚠ Este equipo no tiene espacio para guardar los datos de la app. Lo que ves puede estar desactualizado. <u>No presiones “Guardar nube” en este equipo</u> y avisa al administrador.';
+    (document.body||document.documentElement).appendChild(d);
+  }catch(e){}}
+  function fallo(k,e){window.PSM_LS_FALLO=true;window.PSM_LS_INFO.err=k+': '+(e&&e.name||e);try{console.error('[v72] sin espacio para',k,e);}catch(x){}
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aviso);else aviso();}
+  function escribir(k){if(!(k in PEND))return;var v=PEND[k];delete PEND[k];
+    try{var c=MK+LZString.compressToUTF16(v);oSet.call(LS,k,c);C[k]={v:v,c:c};window.PSM_LS_INFO.comp++;}
+    catch(e){fallo(k,e);}}
+  function flush(){clearTimeout(timer);timer=null;Object.keys(PEND).forEach(escribir);}
+  window.psm72Flush=flush;
+  P.setItem=function(k,v){
+    if(!esLS(this))return oSet.apply(this,arguments);
+    k=String(k);v=String(v);
+    if(v.length>=MIN){
+      C[k]={v:v,c:null};PEND[k]=v;
+      if(oGet.call(LS,k)===null){escribir(k);return;}      // clave nueva: se escribe al tiro (para que aparezca en la lista)
+      clearTimeout(timer);timer=setTimeout(flush,700);return;
+    }
+    delete C[k];delete PEND[k];
+    try{return oSet.call(LS,k,v);}
+    catch(e){flush();try{return oSet.call(LS,k,v);}catch(e2){fallo(k,e2);throw e2;}}
+  };
+  P.getItem=function(k){
+    if(!esLS(this))return oGet.apply(this,arguments);
+    k=String(k);if(C[k])return C[k].v;
+    var s=oGet.call(LS,k);
+    if(s&&s.charCodeAt(0)===0xE000&&s.indexOf(MK)===0){
+      var v=null;try{v=LZString.decompressFromUTF16(s.slice(MK.length));}catch(e){v=null;}
+      if(v==null){try{console.error('[v72] no se pudo leer',k);}catch(x){}return null;}
+      C[k]={v:v,c:s};return v;
+    }
+    return s;
+  };
+  P.removeItem=function(k){if(esLS(this)){k=String(k);delete C[k];delete PEND[k];}return oRem.apply(this,arguments);};
+  P.clear=function(){if(esLS(this)){C={};PEND={};}return oClr.apply(this,arguments);};
+  // antes de cerrar o cambiar de app, deja todo escrito
+  window.addEventListener('pagehide',flush);
+  window.addEventListener('beforeunload',flush);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush();});
+  // al abrir: los datos grandes que estaban sin comprimir se comprimen (libera espacio)
+  function migrar(){try{
+    var ks=[];for(var i=0;i<LS.length;i++)ks.push(LS.key(i));
+    ks.forEach(function(k){var s=oGet.call(LS,k);if(s&&s.length>=MIN&&s.indexOf(MK)!==0){PEND[k]=s;C[k]={v:s,c:null};escribir(k);}});
+  }catch(e){}}
+  migrar();
+  // "Guardar nube" bloqueado si este equipo no pudo guardar sus datos
+  function protegerGuardar(){
+    var o=window.jbinSave;if(typeof o!=='function'||o._p72)return;
+    var w=function(){
+      flush();
+      if(window.PSM_LS_FALLO){aviso();
+        try{alert('Este equipo no pudo guardar los datos de la app (sin espacio), así que lo que ves puede estar desactualizado.\n\nPara no pisar los datos buenos de la nube, desde este equipo no se puede usar “Guardar nube”.\nUsa el PC principal o avisa al administrador.');}catch(e){}
+        return;}
+      return o.apply(this,arguments);
+    };
+    w._p72=1;window.jbinSave=w;
+  }
+  window.addEventListener('load',function(){setTimeout(protegerGuardar,0);setTimeout(protegerGuardar,3000);});
+})();
+
+</script><script>function psmHrV(a){var v=parseFloat(String(a&&a.hr!=null?a.hr:"").replace(",","."));return isFinite(v)&&v>0?v:0;}function psmHrOk(a){return psmHrV(a)>0;}function psmTA(r){return r&&r.tmp==="tk"?r.a+"|tk":(r?r.a:"");}try{localStorage.removeItem("psm_tema");}catch(e){}function psmTArr(r){var a=r&&r.a;var L=(typeof PSM!=="undefined"&&PSM&&PSM.temp&&PSM.temp[a])||[];if(r&&r.tmp==="tk"&&typeof psmTK==="function")return psmTK(a).concat(L);return L;}</script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes,maximum-scale=5"/>
 <title>Planificación SMAN</title>
@@ -3415,7 +3493,7 @@ html body #loginScreen{background:radial-gradient(1200px 600px at 85% -10%,rgba(
         <div><h1>Planificación <span>SMAN</span></h1><p>Control de producción</p></div></div>
       <div class="lgChips"><span>Operaciones</span></div><p class="lgTag">Planificación y control de producción del taller: Gantt, avance diario, Hold Point y estado de cada RAN en un solo lugar.</p>
       <ul class="lgFeat"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h6M7 17h9"/></svg></i><div><b>Planificación y Gantt</b><small>Ensamble, desarme y evaluación con fecha estimada</small></div></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Reporte diario</b><small>Avance por actividad, turno y responsables</small></div></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i><div><b>Panel de TV</b><small>Desarme, informe, costeo y ensamble en vivo</small></div></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></i><div><b>Machine Shop</b><small>Solicitudes, avisos y control de plazos</small></div></li></ul>
-      <div class="lgFoot"><span>Sucursal Antofagasta · Planificación y Control de Producción</span><span class="lgVer">v71</span></div>
+      <div class="lgFoot"><span>Sucursal Antofagasta · Planificación y Control de Producción</span><span class="lgVer">v72</span></div>
     </div>
     <div class="lBox" id="lBox"><div class="lgCard">
       <div class="lgMark"><i><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzM0NzhFOCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMTc0QTlDIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMEMyNTUwIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZENDgwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjBBMDEwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjE1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjEuNSIgeT0iMS41IiB3aWR0aD0iNjEiIGhlaWdodD0iNjEiIHJ4PSIxNC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz4KPHBhdGggZD0iTTExIDEzIFY1MSBINTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4yOCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cmVjdCB4PSIxNiIgeT0iMTUiIHdpZHRoPSIyNCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIyNCIgeT0iMjciIHdpZHRoPSIyMCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIuODUiLz4KPHJlY3QgeD0iMzIiIHk9IjM5IiB3aWR0aD0iMTEiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjY2Ii8+CjxwYXRoIGQ9Ik00MCAxOSBoMiBhMi41IDIuNSAwIDAgMSAyLjUgMi41IHY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI0NiIgeT0iMzcuNSIgd2lkdGg9IjExIiBoZWlnaHQ9IjExIiByeD0iMS44IiB0cmFuc2Zvcm09InJvdGF0ZSg0NSA1MS41IDQzKSIgZmlsbD0idXJsKCNvKSIvPgo8L3N2Zz4=" alt=""></i>SMAN · Planificación</div>
@@ -25248,7 +25326,7 @@ function psmInfEnviar(id){
 function psmSoloCarga(fn){return function(){var P=PSM.personal;if(!Array.isArray(P))return fn.apply(this,arguments);PSM.personal=P.filter(function(p){return p.cp!==false;});try{return fn.apply(this,arguments);}finally{PSM.personal=P;}};}
 psmCarga=psmSoloCarga(psmCarga);psmSaturacion=psmSoloCarga(psmSaturacion);
 // ── recuperar accesos a mano (botón en Seguridad) y otra vez después de cada carga de la nube ──
-var PSM_APP_VER='71 · caché v71';var PSM_BOV_PASS='';
+var PSM_APP_VER='72 · caché v72';var PSM_BOV_PASS='';
 (function(){var bs=psmBovSync;psmBovSync=async function(pass){PSM_BOV_PASS=pass;return bs.apply(this,arguments);};})();
 async function psmAccRecuperar(){
   if(!psmIsAdmin()){psmToast('Solo el administrador','#d03b3b');return;}
